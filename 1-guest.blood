@@ -1,0 +1,14 @@
+namespace guest
+
+fn logout(move user: str) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("$user logs out")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let guest = "guest".clone()
+    logout(move guest)
+
+    let admin = "admin".clone()
+    std.sys.Stdio.eprintln("you are $guest")
+    logout(move admin)
+}

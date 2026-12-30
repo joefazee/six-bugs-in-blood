@@ -1,0 +1,10 @@
+namespace missing
+
+pub struct User { email: str }
+
+pub fn main() needs { std.sys.Stdio } {
+    let users = Map.new<str, User>()
+    users.insert("ada", User { email: "ada@example.com" })
+
+    std.sys.Stdio.eprintln(users.get_view("grace").email)
+}

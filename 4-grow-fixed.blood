@@ -1,0 +1,11 @@
+namespace grow
+
+pub fn main() needs { std.sys.Stdio } {
+    let prices: Vec<u64> = [10, 20, 30, 40]
+
+    let first = 0
+    prices.push(50)
+    prices[first] = 99
+
+    std.sys.Stdio.eprintln("${prices[0]}")
+}

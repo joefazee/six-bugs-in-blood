@@ -1,0 +1,20 @@
+namespace length
+
+pub struct Request {
+    text: [u8; 8]
+    password: [u8; 8]
+}
+
+fn echo(r: Request, length: u64) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(std.text.from_utf8_lossy(r.text[0..length]))
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let r = Request {
+        text: b"ping\0\0\0\0",
+        password: b"hunter2\0",
+    }
+
+    echo(r, 4)
+    echo(r, 16)
+}

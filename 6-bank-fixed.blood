@@ -1,0 +1,28 @@
+namespace bank
+
+type Balance = i64 where self >= 0
+
+fn withdraw(balance: Mutex<Balance>) -> bool needs { std.tasks.Tasks } {
+    let enough = balance.with { mut money =>
+        match Balance.check(money - 80) {
+            .Some(rest) => { money = rest; true }
+            .None => false
+        }
+    }
+
+    if enough { std.tasks.sleep(std.time.millis(10)) ?? () }
+    enough
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let balance = Mutex.new<Balance>(Balance(100))
+
+    provide { std.tasks.PoolTasks } {
+        let (ada, grace) = all { withdraw(balance), withdraw(balance) }
+        std.sys.Stdio.eprintln("Ada: $ada, Grace: $grace")
+    }
+
+    let left = Mutex.into_inner(move balance)
+    let money: i64 = left
+    std.sys.Stdio.eprintln("$money")
+}

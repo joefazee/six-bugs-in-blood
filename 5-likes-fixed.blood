@@ -1,0 +1,15 @@
+namespace likes
+
+pub fn main() needs { std.sys.Stdio } {
+    let likes = Atomic.new<u64>(0)
+
+    provide { std.tasks.PoolTasks } {
+        std.tasks.par_for(Vec.filled<u64>(8, 1_000_000)) { clicks =>
+            for _ in 0..clicks {
+                likes.fetch_add(1, .Relaxed)
+            }
+        }
+    }
+
+    std.sys.Stdio.eprintln("${likes.load(.Relaxed)}")
+}
